@@ -133,6 +133,7 @@ Smart-Linkify/
 │   ├── welcome.*             # 首装引导
 │   └── icons/                # icon.svg 为矢量源，PNG 由脚本生成
 ├── website/                  # 官网（静态站点）
+├── marketing/                # 商店截图、宣传图与截图模板
 ├── test/                     # node:test 单元测试
 ├── scripts/                  # 版本同步、git hook、图标生成
 ├── docs/superpowers/         # 设计与分析文档
@@ -204,6 +205,8 @@ gh stack merge                # 自底向上一次性合并整个栈
 
 ## 🐛 已知问题
 
+-   只处理顶层文档，iframe 内的文本不会被转换（`all_frames: false`）
+-   在设置页修改白名单、排除标签或匹配模式后，只对之后加载的页面生效；已打开的标签页需要刷新（弹窗里的站点开关会自动刷新）
 -   某些使用 Shadow DOM 的网站可能无法正常转换
 -   极少数情况下可能与其他扩展程序冲突
 -   只改文本、不新增元素的高频更新（如 `element.textContent = …`）已由 `characterData` 监听覆盖，但刷新极快的页面仍可能漏掉个别更新

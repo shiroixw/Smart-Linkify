@@ -133,6 +133,7 @@ Smart-Linkify/
 │   ├── welcome.*             # First-run page
 │   └── icons/                # icon.svg is the vector source, PNG set is generated
 ├── website/                  # Static marketing site
+├── marketing/                # Store screenshots, promo cards and capture templates
 ├── test/                     # node:test unit tests
 ├── scripts/                  # Version sync, git hooks, icon generation
 ├── docs/superpowers/         # Design and analysis documents
@@ -204,6 +205,8 @@ gh stack merge                # merge the stack bottom-up in one go
 
 ## 🐛 Known Issues
 
+-   Only the top-level document is scanned — text inside iframes is left untouched (`all_frames: false`)
+-   Allow-list, excluded-tag and matching changes made on the options page apply to pages loaded afterwards; refresh an open tab to pick them up (the popup's site toggle reloads it for you)
 -   Some websites using Shadow DOM may not work properly
 -   Rarely conflicts with other extensions
 -   Text-only updates that reuse an element (`element.textContent = …`) are covered by a `characterData` observer, but extremely fast-updating pages may still miss an occasional update
