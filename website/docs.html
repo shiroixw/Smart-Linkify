@@ -409,28 +409,28 @@
 
 						<h3 data-i18n="docs.dev.structure.title">项目结构</h3>
 						<pre class="structure-tree">Smart-Linkify/
-├── extension/              # Chrome 扩展核心
-│   ├── manifest.json       # Manifest V3 配置
-│   ├── background.js       # Service Worker
-│   ├── content.js          # 内容脚本（DOM 遍历与转换调度）
-│   ├── lib/                # 纯函数核心（扩展与 Node 测试共用）
-│   │   ├── linkify.js      # URL / 邮箱识别
-│   │   ├── dom-rules.js    # 排除规则
-│   │   └── config.js       # 配置默认值单一来源
-│   ├── shared/             # 设计 token、主题解析、注入样式
-│   ├── popup.html/css/js   # 弹窗界面
-│   ├── options.html/css/js # 设置页面
-│   ├── i18n.js             # 扩展内国际化
-│   ├── welcome.html/js     # 首次安装欢迎页
-│   └── icons/              # 图标资源
-├── website/                # 官方网站
-│   ├── index.html          # 首页
-│   ├── privacy.html        # 隐私政策
-│   ├── docs.html           # 使用文档
-│   ├── css/style.css       # 样式
-│   └── js/                 # 脚本与国际化
-├── test/                   # node:test 单元测试
-└── scripts/                # 版本同步、打包与辅助脚本</pre>
+├── extension/              # Chrome extension core
+│   ├── manifest.json       # Manifest V3
+│   ├── background.js       # Service worker
+│   ├── content.js          # Content script (DOM walk and conversion)
+│   ├── lib/                # Pure modules, shared with Node tests
+│   │   ├── linkify.js      # URL / email detection
+│   │   ├── dom-rules.js    # Exclusion rules
+│   │   └── config.js       # Config defaults (single source)
+│   ├── shared/             # Design tokens, theme, link styles
+│   ├── popup.html/css/js   # Popup UI
+│   ├── options.html/css/js # Options page
+│   ├── i18n.js             # In-extension i18n
+│   ├── welcome.html/js     # First-run page
+│   └── icons/              # Icon assets
+├── website/                # Marketing site
+│   ├── index.html          # Home page
+│   ├── privacy.html        # Privacy policy
+│   ├── docs.html           # Documentation page
+│   ├── css/style.css       # Styles
+│   └── js/                 # Scripts and i18n
+├── test/                   # node:test unit tests
+└── scripts/                # Version sync, packaging, helpers</pre>
 
 						<h3 data-i18n="docs.dev.arch.title">架构概览</h3>
 						<p data-i18n="docs.dev.arch.desc">
