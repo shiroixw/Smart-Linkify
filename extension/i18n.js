@@ -5,232 +5,126 @@ const i18n = {
 	// 翻译词典
 	translations: {
 		'zh-CN': {
-			// Popup 页面
+			// Popup
 			'popup.title': '智能超链接识别',
-			'popup.subtitle': 'Smart Linkify – Instant hyperlink conversion',
 			'popup.status.enabled': '已启用',
 			'popup.status.disabled': '未启用',
-			'popup.status.unsupported': '不支持',
-			'popup.info.convert': '自动将纯文本 URL 转换为可点击链接',
-			'popup.info.dynamic': '支持动态内容实时处理',
-			'popup.hint.enable': '点击开关为当前网站启用链接转换',
-			'popup.toggle.label': '为当前网站启用链接转换',
-			'popup.hint.unsupported': '此页面不支持链接转换',
-			'popup.stats.converted': '链接已转换',
+			'popup.status.unsupported': '不可用',
+			'popup.count.unit': '处',
 			'popup.btn.settings': '设置',
-			'popup.btn.refresh': '刷新页面',
+			'popup.btn.refresh': '刷新',
+			'popup.toggle.label': '为当前网站启用链接转换',
 
-		// Options 页面
-		'options.title': '智能超链接识别 - 设置',
-		'options.subtitle': 'Smart Linkify – Instant hyperlink conversion Settings',
+			// Options
+			'options.title': '设置 - 智能超链接识别',
+			'options.heading': '设置',
+			'options.sites.title': '已启用的网站',
+			'options.sites.hint': '子域名自动包含',
+			'options.sites.placeholder': '输入域名，如 github.com',
+			'options.sites.add': '添加',
+			'options.sites.empty': '还没有启用任何网站',
+			'options.sites.invalid': '域名格式不正确',
+			'options.sites.remove': '移除',
+			'options.appearance.title': '外观',
+			'options.theme.label': '主题',
+			'options.lang.label': '语言',
+			'options.auto': '自动',
+			'options.theme.light': '浅色',
+			'options.theme.dark': '深色',
+			'options.behavior.title': '行为',
+			'options.behavior.newTab': '在新标签页打开链接',
+			'options.behavior.strict': '精确匹配（跳过版本号与纯数字）',
+			'options.behavior.excludeFileExt': '跳过文件名（如 config.json）',
+			'options.advanced.title': '高级',
+			'options.advanced.excludedTags': '排除的 HTML 标签',
+			'options.advanced.excludedTags.hint':
+				'逗号分隔，默认 SCRIPT、STYLE、PRE、CODE、A',
+			'options.advanced.excludedTags.placeholder': 'SCRIPT, STYLE, PRE, CODE, A',
+			'options.footer.reset': '恢复默认',
+			'options.status.saved': '已保存',
+			'options.status.failed': '保存失败',
+			'options.status.reset': '已恢复默认',
+			'options.confirm.reset': '恢复默认设置？已添加的网站会一并清空。',
 
-		// 基本设置
-		'options.basic.title': '基本设置',
-			'options.basic.newTab': '在新标签页中打开链接',
-			'options.basic.newTab.desc':
-				'启用后，点击转换的链接将在新标签页中打开',
-
-		// 外观设置
-		'options.appearance.title': '外观设置',
-			'options.appearance.theme': '主题模式',
-			'options.appearance.theme.auto': '跟随系统',
-			'options.appearance.theme.light': '浅色模式',
-			'options.appearance.theme.dark': '深色模式',
-			'options.appearance.theme.desc':
-				'选择插件界面的主题模式，"跟随系统"将自动适配您的操作系统设置',
-			'options.appearance.lang': '界面语言',
-			'options.appearance.lang.auto': '自动检测',
-			'options.appearance.lang.zh': '简体中文',
-			'options.appearance.lang.en': 'English',
-			'options.appearance.lang.desc':
-				'选择插件界面语言，"自动检测"将根据浏览器语言自动选择',
-
-			// 白名单
-			'options.whitelist.title': '已启用的网站',
-			'options.whitelist.desc':
-				'仅在以下网站上启用链接转换功能（每行一个域名）',
-			'options.whitelist.placeholder':
-				'例如：\ngithub.com\nstackoverflow.com\nexample.com',
-			'options.whitelist.hint':
-				'提示：只需输入域名，子域名将自动包含（如输入 github.com 也会匹配 docs.github.com）',
-
-			// 排除标签
-			'options.excludedTags.title': '排除的 HTML 标签',
-			'options.excludedTags.desc':
-				'以下标签内的文本不会被转换（用逗号分隔）',
-			'options.excludedTags.placeholder': 'SCRIPT, STYLE, PRE, CODE, A',
-			'options.excludedTags.hint':
-				'默认排除：SCRIPT, STYLE, NOSCRIPT, TEXTAREA, PRE, CODE, A',
-
-			// URL匹配设置
-			'options.urlMatch.title': 'URL 匹配设置',
-			'options.urlMatch.desc': '配置 URL 识别的精确程度',
-			'options.urlMatch.strictMode': '启用精确匹配模式',
-			'options.urlMatch.strictMode.desc': '启用后可减少版本号、统计数据等误匹配',
-			'options.urlMatch.excludeFileExt': '排除文件扩展名',
-			'options.urlMatch.excludeFileExt.desc': '排除 .js, .css, .json 等常见文件扩展名',
-
-		// 关于
-		'options.about.title': '关于',
-			'options.about.desc': '是一款高效的 Chrome 浏览器扩展程序。',
-			'options.about.name': '智能超链接识别',
-			'options.about.feature1':
-				'自动将网页中的纯文本 URL 转换为可点击的超链接',
-			'options.about.feature2': '支持动态内容实时处理',
-			'options.about.feature3': '所有操作在本地完成，不收集任何数据',
-
-			// 按钮
-			'options.btn.save': '保存设置',
-			'options.btn.reset': '恢复默认',
-			'options.status.saved': '设置已保存！',
-			'options.status.reset': '已恢复默认设置',
-			'options.confirm.reset': '确定要恢复默认设置吗？',
-
-// 通用
+			// 通用
 			'common.switchTheme': '切换主题',
 			'common.switchLang': '切换语言',
-			'common.help': '说明',
 
-			// 欢迎页面
+			// 欢迎页
 			'welcome.title': '欢迎使用',
-			'welcome.subtitle': '智能超链接识别 (Smart Linkify – Instant hyperlink conversion)',
-			'welcome.feature1.title': '智能文本链接转换',
-			'welcome.feature1.desc': '自动识别并转换网页中的纯文本 URL，让所有链接都可以直接点击，无需复制粘贴。',
-			'welcome.feature2.title': '实时动态处理',
-			'welcome.feature2.desc': '不仅处理页面加载时的内容，还能实时处理通过 AJAX 或 JavaScript 动态加载的新内容。',
-			'welcome.feature3.title': '智能排除规则',
-			'welcome.feature3.desc': '自动跳过代码块、已有链接等特殊区域，避免破坏页面原有结构和样式。',
-			'welcome.feature4.title': '安全与隐私',
-			'welcome.feature4.desc': '所有操作都在本地完成，不收集任何数据，不影响浏览速度。',
-			'welcome.demo.title': '示例演示',
-			'welcome.demo.text1': '访问我们的官网',
-			'welcome.demo.text2': '了解更多功能',
-			'welcome.demo.text3': '项目开源地址',
-			'welcome.demo.text4': '欢迎 Star',
-			'welcome.demo.hint': '以上文本中的 URL 已自动转换为可点击的链接！',
-			'welcome.cta.text': '插件已安装成功，现在就开始使用吧！',
-			'welcome.cta.start': '开始使用',
-			'welcome.cta.settings': '前往设置',
+			'welcome.desc': '把网页里的纯文本链接变成可点击的链接。',
+			'welcome.step1.title': '为网站开启',
+			'welcome.step1.desc': '打开任意网页，点击工具栏图标，把开关打开。',
+			'welcome.step2.title': '链接即刻可点',
+			'welcome.step2.desc': '页面刷新后，纯文本 URL 与邮箱都会变成链接。',
+			'welcome.settings': '打开设置',
+			'welcome.start': '开始使用',
 		},
 		en: {
-			// Popup 页面
+			// Popup
 			'popup.title': 'Smart Linkify',
-			'popup.subtitle': 'Instant hyperlink conversion',
-			'popup.status.enabled': 'Enabled',
-			'popup.status.disabled': 'Not Enabled',
-			'popup.status.unsupported': 'Not Supported',
-			'popup.info.convert':
-				'Auto-convert plain text URLs to clickable links',
-			'popup.info.dynamic':
-				'Support real-time processing of dynamic content',
-			'popup.hint.enable': 'Toggle the switch to enable link conversion for this site',
-			'popup.toggle.label': 'Enable link conversion on this site',
-			'popup.hint.unsupported': 'Link conversion is not supported on this page',
-			'popup.stats.converted': 'Links Converted',
+			'popup.status.enabled': 'On',
+			'popup.status.disabled': 'Off',
+			'popup.status.unsupported': 'Unavailable',
+			'popup.count.unit': 'links',
 			'popup.btn.settings': 'Settings',
-			'popup.btn.refresh': 'Refresh Page',
+			'popup.btn.refresh': 'Refresh',
+			'popup.toggle.label': 'Enable link conversion on this site',
 
-		// Options 页面
-			'options.title': 'Settings',
-			'options.subtitle': 'Smart Linkify – Instant hyperlink conversion',
-
-		// 基本设置
-		'options.basic.title': 'Basic Settings',
-			'options.basic.newTab': 'Open links in new tab',
-			'options.basic.newTab.desc':
-				'When enabled, clicking converted links will open in a new tab',
-
-		// 外观设置
-		'options.appearance.title': 'Appearance',
-			'options.appearance.theme': 'Theme Mode',
-			'options.appearance.theme.auto': 'System',
-			'options.appearance.theme.light': 'Light',
-			'options.appearance.theme.dark': 'Dark',
-			'options.appearance.theme.desc':
-				'Choose theme mode. "System" will follow your OS settings',
-			'options.appearance.lang': 'Language',
-			'options.appearance.lang.auto': 'Auto Detect',
-			'options.appearance.lang.zh': '简体中文',
-			'options.appearance.lang.en': 'English',
-			'options.appearance.lang.desc':
-				'Choose interface language. "Auto Detect" will follow browser language',
-
-		// 白名单
-		'options.whitelist.title': 'Enabled Websites',
-			'options.whitelist.desc':
-				'Enable link conversion only on these websites (one domain per line)',
-			'options.whitelist.placeholder':
-				'Example:\ngithub.com\nstackoverflow.com\nexample.com',
-			'options.whitelist.hint':
-				'Tip: Enter domain name only. Subdomains are included automatically (e.g. github.com also matches docs.github.com)',
-
-		// 排除标签
-		'options.excludedTags.title': 'Excluded HTML Tags',
-			'options.excludedTags.desc':
-				'Text inside these tags will not be converted (comma separated)',
-			'options.excludedTags.placeholder': 'SCRIPT, STYLE, PRE, CODE, A',
-			'options.excludedTags.hint':
-				'Default excluded: SCRIPT, STYLE, NOSCRIPT, TEXTAREA, PRE, CODE, A',
-
-		// URL匹配设置
-		'options.urlMatch.title': 'URL Match Settings',
-			'options.urlMatch.desc': 'Configure URL recognition accuracy',
-			'options.urlMatch.strictMode': 'Enable strict match mode',
-			'options.urlMatch.strictMode.desc': 'Reduces false positives like version numbers and statistics',
-			'options.urlMatch.excludeFileExt': 'Exclude file extensions',
-			'options.urlMatch.excludeFileExt.desc': 'Exclude common file extensions like .js, .css, .json',
-
-		// 关于
-		'options.about.title': 'About',
-			'options.about.desc': 'is an efficient Chrome browser extension.',
-			'options.about.name': 'Smart Linkify – Instant hyperlink conversion',
-			'options.about.feature1':
-				'Automatically convert plain text URLs to clickable hyperlinks',
-			'options.about.feature2':
-				'Support real-time processing of dynamic content',
-			'options.about.feature3':
-				'All operations are done locally, no data collection',
-
-			// 按钮
-			'options.btn.save': 'Save Settings',
-			'options.btn.reset': 'Reset Default',
-			'options.status.saved': 'Settings saved!',
-			'options.status.reset': 'Default settings restored',
+			// Options
+			'options.title': 'Settings - Smart Linkify',
+			'options.heading': 'Settings',
+			'options.sites.title': 'Enabled sites',
+			'options.sites.hint': 'Subdomains included',
+			'options.sites.placeholder': 'Domain, e.g. github.com',
+			'options.sites.add': 'Add',
+			'options.sites.empty': 'No sites enabled yet',
+			'options.sites.invalid': 'Invalid domain',
+			'options.sites.remove': 'Remove',
+			'options.appearance.title': 'Appearance',
+			'options.theme.label': 'Theme',
+			'options.lang.label': 'Language',
+			'options.auto': 'Auto',
+			'options.theme.light': 'Light',
+			'options.theme.dark': 'Dark',
+			'options.behavior.title': 'Behavior',
+			'options.behavior.newTab': 'Open links in a new tab',
+			'options.behavior.strict': 'Strict matching (skip versions and numbers)',
+			'options.behavior.excludeFileExt': 'Skip file names (e.g. config.json)',
+			'options.advanced.title': 'Advanced',
+			'options.advanced.excludedTags': 'Excluded HTML tags',
+			'options.advanced.excludedTags.hint':
+				'Comma separated. Default: SCRIPT, STYLE, PRE, CODE, A',
+			'options.advanced.excludedTags.placeholder': 'SCRIPT, STYLE, PRE, CODE, A',
+			'options.footer.reset': 'Reset',
+			'options.status.saved': 'Saved',
+			'options.status.failed': "Couldn't save",
+			'options.status.reset': 'Defaults restored',
 			'options.confirm.reset':
-				'Are you sure you want to reset to default settings?',
+				'Reset all settings? Enabled sites will be cleared too.',
 
-// 通用
-			'common.switchTheme': 'Switch Theme',
-			'common.switchLang': 'Switch Language',
-			'common.help': 'Help',
+			// 通用
+			'common.switchTheme': 'Switch theme',
+			'common.switchLang': 'Switch language',
 
-			// 欢迎页面
+			// 欢迎页
 			'welcome.title': 'Welcome',
-			'welcome.subtitle': 'Smart Linkify – Instant hyperlink conversion',
-			'welcome.feature1.title': 'Smart Link Conversion',
-			'welcome.feature1.desc': 'Automatically detect and convert plain text URLs into clickable links, no more copy-paste.',
-			'welcome.feature2.title': 'Real-time Processing',
-			'welcome.feature2.desc': 'Not only handles content on page load, but also processes content dynamically loaded via AJAX or JavaScript.',
-			'welcome.feature3.title': 'Smart Exclusion Rules',
-			'welcome.feature3.desc': 'Automatically skips code blocks, existing links and other special areas to avoid breaking page structure.',
-			'welcome.feature4.title': 'Security & Privacy',
-			'welcome.feature4.desc': 'All operations are done locally, no data collection, no impact on browsing speed.',
-			'welcome.demo.title': 'Demo',
-			'welcome.demo.text1': 'Visit our website',
-			'welcome.demo.text2': 'to learn more',
-			'welcome.demo.text3': 'Open source at',
-			'welcome.demo.text4': 'Welcome to Star',
-			'welcome.demo.hint': 'The URLs above have been automatically converted to clickable links!',
-			'welcome.cta.text': 'Extension installed successfully, start using it now!',
-			'welcome.cta.start': 'Get Started',
-			'welcome.cta.settings': 'Settings',
+			'welcome.desc': 'Turn plain text links on any page into clickable ones.',
+			'welcome.step1.title': 'Enable it for a site',
+			'welcome.step1.desc':
+				'Open any page, click the toolbar icon and turn the switch on.',
+			'welcome.step2.title': 'Links become clickable',
+			'welcome.step2.desc':
+				'After the page reloads, plain URLs and emails turn into links.',
+			'welcome.settings': 'Open settings',
+			'welcome.start': 'Get started',
 		},
 	},
 
 	// 当前语言
 	currentLang: 'zh-CN',
 
-// 初始化
+	// 初始化
 	init(callback) {
 		// 检查 chrome.storage 是否可用
 		if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.sync) {
@@ -280,11 +174,7 @@ const i18n = {
 			const key = el.getAttribute('data-i18n')
 			const translation = this.t(key)
 			if (translation) {
-				if (translation.includes('<')) {
-					el.innerHTML = translation
-				} else {
-					el.textContent = translation
-				}
+				el.textContent = translation
 			}
 		})
 

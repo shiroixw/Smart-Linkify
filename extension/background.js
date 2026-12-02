@@ -76,7 +76,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 			const count = request.count || 0
 			const text = count > 0 ? String(count) : ''
 			chrome.action.setBadgeText({ text, tabId })
-			chrome.action.setBadgeBackgroundColor({ color: '#4CAF50', tabId })
+			chrome.action.setBadgeBackgroundColor({ color: '#16a34a', tabId })
 		}
 	}
 })

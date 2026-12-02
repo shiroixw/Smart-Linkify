@@ -23,18 +23,15 @@ document.addEventListener('DOMContentLoaded', function () {
 	const statusText = document.getElementById('statusText')
 	const currentDomainEl = document.getElementById('currentDomain')
 	const linkCountEl = document.getElementById('linkCount')
-	const statsGrid = document.getElementById('statsGrid')
-	const infoActive = document.getElementById('infoActive')
-	const infoInactive = document.getElementById('infoInactive')
-	const infoUnsupported = document.getElementById('infoUnsupported')
+	const countWrap = document.getElementById('countWrap')
+	const metaSep = document.getElementById('metaSep')
 	const optionsBtn = document.getElementById('optionsBtn')
 	const refreshBtn = document.getElementById('refreshBtn')
 	const themeToggle = document.getElementById('themeToggle')
 	const langToggle = document.getElementById('langToggle')
 	const versionText = document.getElementById('versionText')
 
-	const manifest = chrome.runtime.getManifest()
-	versionText.textContent = 'v' + manifest.version
+	versionText.textContent = 'v' + chrome.runtime.getManifest().version
 
 	let currentHostname = ''
 
@@ -60,7 +57,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		// 超长域名在 UI 上省略，完整值留给 title 与读屏
 		currentDomainEl.title = currentHostname
 
-		// 检查当前站点是否在白名单中
 		chrome.storage.sync.get(['config'], function (result) {
 			const config = result.config || {}
 			const whitelist = config.whitelist || []
@@ -99,22 +95,17 @@ document.addEventListener('DOMContentLoaded', function () {
 		)
 	})
 
-	// 打开设置页面
 	optionsBtn.addEventListener('click', function () {
 		chrome.runtime.openOptionsPage()
 	})
 
-	// 刷新当前页面
 	refreshBtn.addEventListener('click', function () {
-		chrome.tabs.query(
-			{ active: true, currentWindow: true },
-			function (tabs) {
-				if (tabs[0]) {
-					chrome.tabs.reload(tabs[0].id)
-					window.close()
-				}
+		chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
+			if (tabs[0]) {
+				chrome.tabs.reload(tabs[0].id)
+				window.close()
 			}
-		)
+		})
 	})
 
 	function fetchLinkCount(tabId) {
@@ -131,37 +122,33 @@ document.addEventListener('DOMContentLoaded', function () {
 		)
 	}
 
-	function setStatus(key, modifierClass) {
+	function setStatus(key, modifier) {
 		statusText.textContent = i18n.t(key)
-		statusText.className = 'toggle-label ' + modifierClass
+		statusText.className = 'status ' + modifier
 	}
 
 	function updateUI(whitelisted) {
+		siteToggle.disabled = false
 		if (whitelisted) {
 			setStatus('popup.status.enabled', 'status-enabled')
-			statsGrid.style.display = ''
-			infoActive.style.display = ''
-			infoInactive.style.display = 'none'
-			infoUnsupported.style.display = 'none'
-		} else {
-			setStatus('popup.status.disabled', 'status-disabled')
-			statsGrid.style.display = 'none'
-			infoActive.style.display = 'none'
-			infoInactive.style.display = ''
-			infoUnsupported.style.display = 'none'
-			linkCountEl.textContent = '—'
+			countWrap.hidden = false
+			metaSep.hidden = false
+			return
 		}
+		setStatus('popup.status.disabled', 'status-disabled')
+		countWrap.hidden = true
+		metaSep.hidden = true
+		linkCountEl.textContent = '0'
 	}
 
 	function showUnsupported() {
 		currentDomainEl.textContent = '—'
 		currentDomainEl.title = ''
+		siteToggle.checked = false
 		siteToggle.disabled = true
-		setStatus('popup.status.unsupported', 'status-unsupported')
-		statsGrid.style.display = 'none'
-		infoActive.style.display = 'none'
-		infoInactive.style.display = 'none'
-		infoUnsupported.style.display = ''
+		setStatus('popup.status.unsupported', 'status-disabled')
+		countWrap.hidden = true
+		metaSep.hidden = true
 	}
 
 	// 主题切换（解析与落盘都交给 shared/theme.js）
@@ -184,9 +171,8 @@ document.addEventListener('DOMContentLoaded', function () {
 	// 语言切换
 	langToggle.addEventListener('click', function () {
 		i18n.toggle()
-		// 重新应用 UI 状态文本
 		if (siteToggle.disabled) {
-			statusText.textContent = i18n.t('popup.status.unsupported')
+			setStatus('popup.status.unsupported', 'status-disabled')
 		} else {
 			updateUI(siteToggle.checked)
 		}

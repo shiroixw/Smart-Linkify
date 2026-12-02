@@ -9,28 +9,11 @@
 		<script src="shared/theme.js"></script>
 	</head>
 	<body>
-		<div class="container">
-			<div class="header">
-				<button
-					class="lang-toggle"
-					id="langToggle"
-					data-i18n-title="common.switchLang"
-					data-i18n-aria-label="common.switchLang"
-					title="切换语言"
-					aria-label="切换语言"
-				>
-					EN
-				</button>
-				<button
-					class="theme-toggle"
-					id="themeToggle"
-					data-i18n-title="common.switchTheme"
-					data-i18n-aria-label="common.switchTheme"
-					title="切换主题"
-					aria-label="切换主题"
-				>
+		<div class="app">
+			<header class="topbar">
+				<div class="brand">
 					<svg
-						class="icon icon-moon"
+						class="brand-mark"
 						viewBox="0 0 24 24"
 						fill="none"
 						stroke="currentColor"
@@ -40,120 +23,128 @@
 						aria-hidden="true"
 						focusable="false"
 					>
-						<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+						<path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L11 4.93" />
+						<path d="M14 11a5 5 0 0 0-7.07 0l-2.12 2.12a5 5 0 0 0 7.07 7.07L13 19.07" />
 					</svg>
-					<svg
-						class="icon icon-sun"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-						focusable="false"
+					<span class="brand-name" data-i18n="popup.title">智能超链接识别</span>
+				</div>
+				<div class="tools">
+					<button
+						class="tool lang-toggle"
+						id="langToggle"
+						data-i18n-title="common.switchLang"
+						data-i18n-aria-label="common.switchLang"
+						title="切换语言"
+						aria-label="切换语言"
 					>
-						<circle cx="12" cy="12" r="4" />
-						<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-					</svg>
-				</button>
-				<h1 data-i18n="popup.title">智能超链接识别</h1>
-				<p class="subtitle" data-i18n="popup.subtitle">
-					Smart Linkify – Instant hyperlink conversion
-				</p>
-			</div>
-
-			<div class="content">
-				<div class="domain-section">
-					<span class="domain-name" id="currentDomain">—</span>
+						EN
+					</button>
+					<button
+						class="tool theme-toggle"
+						id="themeToggle"
+						data-i18n-title="common.switchTheme"
+						data-i18n-aria-label="common.switchTheme"
+						title="切换主题"
+						aria-label="切换主题"
+					>
+						<svg
+							class="icon icon-moon"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+						</svg>
+						<svg
+							class="icon icon-sun"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<circle cx="12" cy="12" r="4" />
+							<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+						</svg>
+					</button>
 				</div>
+			</header>
 
-				<div class="toggle-section">
-					<label class="switch">
-						<input
-							type="checkbox"
-							id="siteToggle"
-							data-i18n-aria-label="popup.toggle.label"
-							aria-label="为当前网站启用链接转换"
-						/>
-						<span class="slider"></span>
-					</label>
-					<span class="toggle-label" id="statusText">未启用</span>
-				</div>
-
-				<div class="info" id="infoActive">
-					<p data-i18n="popup.info.convert">
-						自动将纯文本 URL 转换为可点击链接
-					</p>
-					<p data-i18n="popup.info.dynamic">
-						支持动态内容实时处理
-					</p>
-				</div>
-
-				<div class="info hint-inactive" id="infoInactive" style="display: none">
-					<p data-i18n="popup.hint.enable">
-						点击开关为当前网站启用链接转换
-					</p>
-				</div>
-
-				<div class="info hint-inactive" id="infoUnsupported" style="display: none">
-					<p data-i18n="popup.hint.unsupported">
-						此页面不支持链接转换
-					</p>
-				</div>
-
-				<div class="stats-grid" id="statsGrid">
-					<div class="stat-card">
-						<span class="stat-number" id="linkCount">—</span>
-						<span class="stat-label" data-i18n="popup.stats.converted">链接已转换</span>
+			<main class="body">
+				<section class="site">
+					<div class="site-row">
+						<span class="site-domain" id="currentDomain">—</span>
+						<label class="switch">
+							<input
+								type="checkbox"
+								id="siteToggle"
+								data-i18n-aria-label="popup.toggle.label"
+								aria-label="为当前网站启用链接转换"
+							/>
+							<span class="slider"></span>
+						</label>
 					</div>
-				</div>
-			</div>
+					<p class="site-meta">
+						<span class="status" id="statusText">未启用</span>
+						<span class="meta-sep" id="metaSep" aria-hidden="true" hidden
+							>·</span
+						>
+						<span class="count" id="countWrap" hidden
+							><span id="linkCount">0</span>
+							<span data-i18n="popup.count.unit">处</span></span
+						>
+					</p>
+				</section>
+			</main>
 
-			<div class="footer">
-				<button
-					id="optionsBtn"
-					class="btn"
-				>
-					<svg
-						class="icon"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-						focusable="false"
-					>
-						<path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
-						<path d="m19.4 15 .1.1a2 2 0 1 1-2.8 2.8l-.1-.1a2 2 0 0 0-3.4 1.4V19a2 2 0 1 1-4 0v-.1a2 2 0 0 0-3.4-1.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A2 2 0 0 0 3.7 12H3.5a2 2 0 1 1 0-4h.2a2 2 0 0 0 1.4-3.4L5 4.5a2 2 0 1 1 2.8-2.8l.1.1A2 2 0 0 0 11.3.4V.3a2 2 0 1 1 4 0v.1a2 2 0 0 0 3.4 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A2 2 0 0 0 22.9 8h.2a2 2 0 1 1 0 4h-.2a2 2 0 0 0-1.4 3.4Z" transform="translate(-2.5 2.5) scale(.8)" />
-					</svg>
-					<span data-i18n="popup.btn.settings">设置</span>
-				</button>
-				<button
-					id="refreshBtn"
-					class="btn btn-secondary"
-				>
-					<svg
-						class="icon"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-						focusable="false"
-					>
-						<path d="M20 11a8.1 8.1 0 0 0-14.9-4L3 10" />
-						<path d="M3 4v6h6M4 13a8.1 8.1 0 0 0 14.9 4L21 14" />
-						<path d="M21 20v-6h-6" />
-					</svg>
-					<span data-i18n="popup.btn.refresh">刷新页面</span>
-				</button>
-			</div>
-			<div class="version" id="versionText"></div>
+			<footer class="footbar">
+				<span class="version" id="versionText"></span>
+				<div class="foot-actions">
+					<button class="btn btn-ghost" id="refreshBtn">
+						<svg
+							class="icon"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<path d="M20 11a8.1 8.1 0 0 0-14.9-4L3 10" />
+							<path d="M3 4v6h6M4 13a8.1 8.1 0 0 0 14.9 4L21 14" />
+							<path d="M21 20v-6h-6" />
+						</svg>
+						<span data-i18n="popup.btn.refresh">刷新</span>
+					</button>
+					<button class="btn btn-primary" id="optionsBtn">
+						<svg
+							class="icon"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3" />
+							<path d="M14 2v4M8 10v4M16 18v4" />
+						</svg>
+						<span data-i18n="popup.btn.settings">设置</span>
+					</button>
+				</div>
+			</footer>
 		</div>
 
 		<script src="i18n.js"></script>

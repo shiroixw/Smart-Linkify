@@ -8,160 +8,149 @@
 
 body {
 	font-family: var(--sl-font-sans);
+	font-size: 13px;
+	line-height: 1.5;
 	background: var(--sl-color-bg);
+	color: var(--sl-color-text);
 	min-height: 100vh;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: var(--sl-space-5);
+	padding: 24px;
+	-webkit-font-smoothing: antialiased;
 }
 
-.container {
-	max-width: 700px;
+button {
+	font-family: inherit;
+}
+
+button:focus-visible {
+	outline: 2px solid var(--sl-color-accent);
+	outline-offset: 2px;
+}
+
+.app {
+	width: 100%;
+	max-width: 460px;
 	background: var(--sl-color-surface);
-	border-radius: 16px;
-	box-shadow: var(--sl-shadow-card);
-	overflow: hidden;
-	animation: slide-in var(--sl-dur-slow) var(--sl-ease);
+	border: 1px solid var(--sl-color-border);
+	border-radius: var(--sl-radius-lg);
+	padding: 32px;
 }
 
-@keyframes slide-in {
-	from {
-		opacity: 0;
-		transform: translateY(30px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-.header {
-	background: var(--sl-gradient-brand);
-	color: var(--sl-color-on-accent);
-	padding: 50px 40px;
+.hero {
 	text-align: center;
 }
 
-.header h1 {
-	font-size: 42px;
-	margin-bottom: 15px;
-}
-
-.header p {
-	font-size: 18px;
-	opacity: 0.95;
-}
-
-.content {
-	padding: 40px;
-}
-
-.feature {
-	margin-bottom: 30px;
-}
-
-.feature-text h3 {
-	font-size: 18px;
-	color: var(--sl-color-text);
-	margin-bottom: var(--sl-space-2);
-}
-
-.feature-text p {
-	font-size: 14px;
-	color: var(--sl-color-text-muted);
-	line-height: 1.6;
-}
-
-.demo-section {
-	background: var(--sl-color-surface-muted);
-	padding: 25px;
-	border-radius: var(--sl-radius-lg);
-	margin: 30px 0;
-}
-
-.demo-section h3 {
-	font-size: 16px;
-	color: var(--sl-color-text);
-	margin-bottom: 15px;
-}
-
-.demo-text {
-	background: var(--sl-color-surface);
-	padding: var(--sl-space-5);
+.brand-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
 	border-radius: var(--sl-radius);
-	font-size: 14px;
-	line-height: 1.8;
-	color: var(--sl-color-text-muted);
-	border: 2px dashed var(--sl-color-border);
+	background: var(--sl-color-accent-soft);
+	color: var(--sl-color-accent);
+	margin-bottom: var(--sl-space-4);
 }
 
-.demo-text a {
-	color: var(--sl-color-link);
+.brand-mark svg {
+	width: 20px;
+	height: 20px;
 }
 
-.demo-hint {
-	margin-top: 15px;
+.hero h1 {
+	font-size: 20px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.hero p {
+	margin-top: var(--sl-space-2);
 	font-size: 13px;
 	color: var(--sl-color-text-muted);
 }
 
-.cta-text {
-	margin-bottom: var(--sl-space-5);
+.steps {
+	list-style: none;
+	margin-top: var(--sl-space-6);
+	display: flex;
+	flex-direction: column;
+	gap: var(--sl-space-4);
+}
+
+.steps li {
+	display: flex;
+	gap: var(--sl-space-3);
+}
+
+.step-num {
+	width: 22px;
+	height: 22px;
+	flex: 0 0 auto;
+	border-radius: 50%;
+	background: var(--sl-color-surface-muted);
+	color: var(--sl-color-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 1px;
+}
+
+.steps h3 {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.steps p {
+	margin-top: 2px;
+	font-size: 12px;
 	color: var(--sl-color-text-muted);
 }
 
-.cta-section {
-	text-align: center;
-	padding: 30px 40px;
-	background: var(--sl-color-surface-muted);
+.actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--sl-space-2);
+	margin-top: var(--sl-space-6);
+	padding-top: var(--sl-space-5);
 	border-top: 1px solid var(--sl-color-border);
 }
 
 .btn {
+	height: 34px;
+	padding: 0 14px;
+	border: 1px solid transparent;
+	border-radius: var(--sl-radius);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: var(--sl-space-2);
-	padding: 15px 40px;
-	background: var(--sl-gradient-brand);
-	color: var(--sl-color-on-accent);
-	text-decoration: none;
-	border-radius: var(--sl-radius);
-	font-size: 16px;
-	font-weight: 600;
-	transition: transform var(--sl-dur) var(--sl-ease),
-		box-shadow var(--sl-dur) var(--sl-ease);
-	/* 与 .btn-secondary 的 2px 描边占位一致，否则两个按钮高度差 4px */
-	border: 2px solid transparent;
-	cursor: pointer;
-	margin: 5px;
-	/* 带图标的一侧内容高 18px、纯文字只有 16px，用 min-height 归一到同一高度 */
-	min-height: 52px;
-	/* 两个按钮按默认 baseline 对齐时，带图标的一侧会整体高 4px */
-	vertical-align: middle;
-	line-height: 1;
+	transition: background-color var(--sl-dur) var(--sl-ease),
+		border-color var(--sl-dur) var(--sl-ease),
+		color var(--sl-dur) var(--sl-ease);
 }
 
-.btn .icon {
-	width: 18px;
-	height: 18px;
-	flex: 0 0 auto;
-	display: block;
-}
-
-.btn:hover {
-	transform: translateY(-3px);
-	box-shadow: var(--sl-shadow-accent);
-}
-
-.btn-secondary {
-	background: var(--sl-color-surface);
-	color: var(--sl-color-accent);
-	border-color: var(--sl-color-accent);
-}
-
-.btn-secondary:hover {
+.btn-primary {
 	background: var(--sl-color-accent);
 	color: var(--sl-color-on-accent);
+}
+
+.btn-primary:hover {
+	background: var(--sl-color-accent-hover);
+}
+
+.btn-ghost {
+	background: transparent;
+	border-color: var(--sl-color-border);
+	color: var(--sl-color-text-muted);
+}
+
+.btn-ghost:hover {
+	background: var(--sl-color-surface-muted);
+	color: var(--sl-color-text);
 }
